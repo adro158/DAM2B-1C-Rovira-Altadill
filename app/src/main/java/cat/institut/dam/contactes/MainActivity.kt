@@ -1,6 +1,7 @@
 package cat.institut.dam.contactes
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -55,7 +56,10 @@ class MainActivity : AppCompatActivity() {
         // TODO 1: adapter i RecyclerView
         adapter = ContacteAdapter(
             onContacteClick = { contacte ->
-                // Aquí s'obrirà la fitxa quan existeixi ContacteDetallActivity.
+                // Intent explícit: només viatja l'id, la fitxa busca la resta al repositori.
+                val intent = Intent(this, ContacteDetallActivity::class.java)
+                intent.putExtra(ContacteDetallActivity.EXTRA_ID, contacte.id)
+                startActivity(intent)
             },
             onFavoritClick = { contacte ->
                 ContactesRepository.alternaFavorit(contacte.id)
@@ -73,6 +77,12 @@ class MainActivity : AppCompatActivity() {
         btnActualitza.setOnClickListener { carrega() }
 
         carrega()
+    }
+
+    /** En tornar de la fitxa, repinta la llista perquè el favorit surti actualitzat. */
+    override fun onResume() {
+        super.onResume()
+        rvContactes.adapter?.notifyDataSetChanged()
     }
 
     /** Posa la llista a l'adapter i mostra el text de "buit" si no hi ha res. */
