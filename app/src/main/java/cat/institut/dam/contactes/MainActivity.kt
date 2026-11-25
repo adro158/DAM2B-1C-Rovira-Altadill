@@ -4,21 +4,22 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.widget.doAfterTextChanged
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
 /**
  * MainActivity — la llista de contactes.
- *
- * Aquesta classe és l'esquelet de la pràctica: la interfície ja està
- * connectada, però la part de les dades (carregar, filtrar i obrir el
- * detall) la has de fer tu. Busca els TODO.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -34,6 +35,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var txtAvis: TextView
     private lateinit var rvContactes: RecyclerView
 
+    private lateinit var adapter: ContacteAdapter
+
+    /** Cua de missatges del fil principal: serveix per tornar de la feina en segon pla. */
+    private val filPrincipal = Handler(Looper.getMainLooper())
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -46,40 +52,92 @@ class MainActivity : AppCompatActivity() {
         txtAvis = findViewById(R.id.txtAvis)
         rvContactes = findViewById(R.id.rvContactes)
 
-        // TODO 1: crea el teu ContacteAdapter, assigna'l al RecyclerView i
-        //         posa-li un LinearLayoutManager.
-        //
-        //         rvContactes.layoutManager = LinearLayoutManager(this)
-        //         rvContactes.adapter = adapter
+        // TODO 1: adapter i RecyclerView
+        adapter = ContacteAdapter(
+            onContacteClick = { contacte ->
+                // Aquí s'obrirà la fitxa quan existeixi ContacteDetallActivity.
+            },
+            onFavoritClick = { contacte ->
+                ContactesRepository.alternaFavorit(contacte.id)
+            }
+        )
+        rvContactes.layoutManager = LinearLayoutManager(this)
+        rvContactes.adapter = adapter
 
-        // TODO 2: el cercador ha de filtrar la llista a cada tecla.
-        //
-        //         etCerca.doAfterTextChanged { text -> ... }
+        // TODO 2: filtrar la llista a cada tecla
+        etCerca.doAfterTextChanged { text ->
+            mostra(ContactesRepository.cerca(text?.toString().orEmpty()))
+        }
 
-        // TODO 3: el botó ha de tornar a carregar els contactes.
-        //
-        //         btnActualitza.setOnClickListener { ... }
+        // TODO 3: el botó torna a carregar els contactes
+        btnActualitza.setOnClickListener { carrega() }
 
-        // TODO 4: el mètode demanaPermisNotificacions() ja està implementat.
-        //         Crida'l quan hagis carregat les dades (TODO 5), abans de
-        //         mostrar la notificació, i gestiona la denegació (TODO 6).
         carrega()
+    }
+
+    /** Posa la llista a l'adapter i mostra el text de "buit" si no hi ha res. */
+    private fun mostra(llista: List<Contacte>) {
+        adapter.actualitza(llista)
+        if (llista.isEmpty()) {
+            val missatge = if (etCerca.text.isNullOrEmpty()) R.string.txt_buit else R.string.txt_buit_cerca
+            txtBuit.setText(missatge)
+            txtBuit.visibility = View.VISIBLE
+        } else {
+            txtBuit.visibility = View.GONE
+        }
     }
 
     /**
      * TODO 5: carrega els contactes.
-     *
-     * La petició HTTP no es pot fer al fil principal: has de fer-la en un
-     * fil de segon pla i tornar al fil principal amb un Handler.
-     *
-     * Si no hi ha xarxa, carrega els contactes del fitxer local
-     * `assets/contactes.json` i avisa l'usuari amb `txtAvis`.
-     *
-     * Quan la llista s'hagi carregat correctament, crida
-     * `demanaPermisNotificacions()` abans de mostrar la notificació.
+     * La xarxa va en un fil de segon pla; el resultat torna al fil principal amb el Handler.
+     * Si la xarxa falla, es fa servir la còpia local i es mostra l'avís.
      */
     private fun carrega() {
-        // TODO: implementa la càrrega de dades
+        pbCarga.visibility = View.VISIBLE
+        btnActualitza.isEnabled = false
+
+        Thread {
+            // Parell: (contactes, s'ha fet servir la còpia local?). null si tot falla.
+            val resultat: Pair<List<Contacte>, Boolean>? = try {
+                Pair(ContactesService.desDeXarxa(), false)
+            } catch (e: Exception) {
+                try {
+                    Pair(ContactesService.desDeRecurs(this), true)
+                } catch (e2: Exception) {
+                    null
+                }
+            }
+
+            filPrincipal.post {
+                pbCarga.visibility = View.GONE
+                btnActualitza.isEnabled = true
+
+                if (resultat == null) {
+                    Toast.makeText(this, R.string.error_carrega, Toast.LENGTH_LONG).show()
+                } else {
+                    val (contactes, senseXarxa) = resultat
+                    ContactesRepository.actualitza(contactes)
+                    txtAvis.setText(R.string.avis_dades_locals)
+                    txtAvis.visibility = if (senseXarxa) View.VISIBLE else View.GONE
+                    mostra(ContactesRepository.cerca(etCerca.text.toString()))
+
+                    // TODO 4: primer carreguem, després demanem el permís i notifiquem.
+                    if (tePermisNotificacions()) {
+                        Notificacions.mostraContactesCarregats(this, contactes.size)
+                    } else {
+                        demanaPermisNotificacions()
+                    }
+                }
+            }
+        }.start()
+    }
+
+    /** Abans d'Android 13 el permís no existeix; des d'allà cal tenir-lo concedit. */
+    private fun tePermisNotificacions(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true
+        return ContextCompat.checkSelfPermission(
+            this, Manifest.permission.POST_NOTIFICATIONS
+        ) == PackageManager.PERMISSION_GRANTED
     }
 
     /**
@@ -97,8 +155,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * Resposta de l'usuari a la petició de permís: si el denega, avisa'l amb
-     * un Toast.
+     * Resposta de l'usuari a la petició de permís: si el concedeix, notifiquem;
+     * si el denega, avisem amb un Toast i l'app continua igual.
      */
     override fun onRequestPermissionsResult(
         requestCode: Int,
@@ -108,9 +166,12 @@ class MainActivity : AppCompatActivity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == REQUEST_NOTIFICACIONS) {
             val concedit = grantResults.isNotEmpty() &&
-                grantResults[0] == PackageManager.PERMISSION_GRANTED
-            if (!concedit) {
-                // TODO 6: avisa l'usuari que no es mostraran notificacions
+                    grantResults[0] == PackageManager.PERMISSION_GRANTED
+            if (concedit) {
+                Notificacions.mostraContactesCarregats(this, ContactesRepository.llista.size)
+            } else {
+                // TODO 6: avisar que no es mostraran notificacions
+                Toast.makeText(this, R.string.permis_denegada, Toast.LENGTH_LONG).show()
             }
         }
     }
