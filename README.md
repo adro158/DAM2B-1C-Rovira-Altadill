@@ -1,99 +1,88 @@
-# Contactes — projecte base (Pràctica 1C)
+# Contactes — Pràctica 1C
 
-Projecte Android **mínim** per a la Pràctica 1C del mòdul 0489
-(Programació Multimèdia i Dispositius Mòbils).
+**Autor:** Adam Rovira Altadill · DAM2B
+**Mòdul:** 0489 Programació Multimèdia i Dispositius Mòbils
 
-El projecte **arrenca i compila**, però la llista encara no fa res: és el punt de partida
-sobre el qual has de construir la llista de contactes. Inclou l'adaptació bàsica a
-l'edge-to-edge perquè les barres del sistema no tapin el contingut.
+## Descripció
 
-## Què hi ha
+**Contactes** és una agenda per a Android que carrega els contactes d'Internet
+(`https://jsonplaceholder.typicode.com/users`) i, si no hi ha connexió, de la còpia local
+`assets/contactes.json`, mostrant un avís taronja.
+
+Té dues pantalles:
+
+- **Llista** (`MainActivity`): cercador que filtra per nom, ciutat o correu; botó
+  «Actualitza»; barra de progrés; i una llista (`RecyclerView`) amb les inicials, el nom,
+  la ciutat, el correu i una casella de favorit. En acabar la càrrega es demana el permís
+  de notificacions i es mostra una notificació amb el nombre de contactes.
+- **Fitxa** (`ContacteDetallActivity`): foto (avatar de la xarxa, dibuix per defecte o una
+  foto triada de la galeria), dades del contacte, favorit i sis botons que obren altres
+  aplicacions amb Intents implícits: Trucar, Escriu, Mapa, Web, Alarma i Galeria.
+
+Les dues pantalles comparteixen les dades amb un `object` (`ContactesRepository`) i l'Intent
+que obre la fitxa només transporta l'`id` del contacte.
+
+L'app està traduïda al català, al castellà i a l'anglès i té tema clar i tema nocturn.
+
+## Estructura
 
 ```
-projecte-base/
-├── app/
-│   ├── build.gradle.kts                 Configuració del mòdul app
-│   ├── proguard-rules.pro
-│   └── src/main/
-│       ├── AndroidManifest.xml          Permisos i MainActivity (TODO 7)
-│       ├── assets/contactes.json        Còpia local dels contactes
-│       ├── java/cat/institut/dam/contactes/
-│       │   ├── MainActivity.kt          Pantalla de la llista (amb els TODO)
-│       │   └── Finestres.kt             Insets i edge-to-edge (ja fet)
-│       └── res/
-│           ├── drawable/                Icones i fons (ja fets)
-│           ├── layout/activity_main.xml Llista de contactes (ja feta)
-│           ├── values/
-│           │   ├── strings.xml           Textos en català (model)
-│           │   ├── colors.xml            Paleta de colors (tema clar)
-│           │   └── themes.xml            Tema i estils de l'app
-│           ├── values-es/
-│           │   └── strings.xml           Traducció al castellà
-│           ├── values-en/
-│           │   └── strings.xml           Traducció a l'anglès
-│           └── values-night/
-│               ├── colors.xml            Paleta de colors del tema nocturn
-│               └── themes.xml            Tema de l'app en mode fosc
-├── build.gradle.kts
-├── settings.gradle.kts
-├── gradle.properties
-├── gradle/
-│   ├── libs.versions.toml               Versions (Kotlin, AGP, llibreries)
-│   └── wrapper/                         Gradle Wrapper
-└── gradlew / gradlew.bat
+app/src/main/java/cat/institut/dam/contactes/
+├── MainActivity.kt            Llista: càrrega, cerca, favorits i permís de notificacions
+├── ContacteDetallActivity.kt  Fitxa del contacte i els sis Intents implícits
+├── ContacteAdapter.kt         Adapter i ViewHolder del RecyclerView
+├── ContactesRepository.kt     Singleton amb les dades compartides (llista, favorits, fotos)
+├── ContactesService.kt        Petició HTTP, còpia local, parseig del JSON i baixada d'imatges
+├── Contacte.kt                Model de dades (data class) i conversió des de JSON
+├── Notificacions.kt           Canal i notificació de «contactes carregats»
+└── Finestres.kt               Insets i edge-to-edge (del projecte base)
 ```
 
-## Què has d'afegir tu
+L'informe de la pràctica és a [`informe/informe-prac1c.pdf`](informe/informe-prac1c.pdf).
 
-| Fitxer | Què hi has de posar |
-|---|---|
-| `java/.../Contacte.kt` | Model de dades i lectura del JSON |
-| `java/.../ContactesRepository.kt` | Dades compartides, favorits i cerca |
-| `java/.../ContactesService.kt` | Petició HTTP, còpia local i baixada d'imatges |
-| `java/.../ContacteAdapter.kt` | Adapter del `RecyclerView` |
-| `java/.../ContacteDetallActivity.kt` | Fitxa del contacte i Intents implícits |
-| `java/.../Notificacions.kt` | Canal i notificació de "contactes carregats" |
-| `res/layout/item_contacte.xml` | Fila de la llista |
-| `res/layout/activity_detall.xml` | Pantalla de detall |
-| `java/.../MainActivity.kt` | Els TODO: carregar, filtrar i obrir el detall |
+## Com executar-la
 
-## Els TODO de `MainActivity.kt`
-
-| TODO | Què has de fer |
-|---|---|
-| 1 | Crear l'adapter i assignar-lo al `RecyclerView` |
-| 2 | Filtrar la llista quan l'usuari escriu al cercador |
-| 3 | Recarregar els contactes amb el botó |
-| 4 | Demanar el permís de notificacions **després** de carregar les dades |
-| 5 | Carregar els contactes (xarxa i, si no hi ha, còpia local) |
-| 6 | Avisar l'usuari quan denega el permís de notificacions |
-
-El `TODO 7` és al `AndroidManifest.xml`: declarar `ContacteDetallActivity` amb
-`android:exported="false"`.
-
-## Com obrir-lo
-
-1. Obre **Android Studio** → `File` → `Open` → selecciona aquesta carpeta
-   (`projecte-base/`), la que conté `settings.gradle.kts`.
+1. Obre **Android Studio** → `File` → `Open` → selecciona la carpeta del repositori
+   (la que conté `settings.gradle.kts`).
 2. Espera que acabi el **Gradle Sync**.
-3. Tria un emulador (o un mòbil connectat) al desplegable de dispositius.
-4. Prem el botó verd **Run** (▶).
+3. Tria un emulador (recomanat API 35) o un mòbil connectat.
+4. Prem **Run** (▶).
 
-## Versions
+Des de la línia d'ordres:
 
-| Component | Versió |
-|---|---|
-| Kotlin | 1.9.24 |
-| AGP | 8.6.1 |
-| Gradle | 8.7 |
-| compileSdk / targetSdk | 35 |
-| minSdk | 24 |
-| Package | `cat.institut.dam.contactes` |
-| Dependència nova | `androidx.recyclerview:recyclerview:1.3.2` |
+```bash
+./gradlew assembleDebug
+```
 
-## Notes
+L'APK queda a `app/build/outputs/apk/debug/app-debug.apk`.
 
-- `assets/contactes.json` té 10 contactes, 3 dels quals són a Barcelona. L'API remota també
-  torna 10 usuaris, però cap és de Barcelona.
-- L'app ja adapta els insets de les barres del sistema amb `Finestres.kt`. No cal tocar-ho per
-  resoldre els `TODO`, però has de comprovar que la interfície no queda tapada en API 35.
+> El projecte fa servir Gradle 8.7 i AGP 8.6.1, que necessiten un JDK entre el 17 i el 21.
+> Si Android Studio té configurat un JDK més nou, canvia'l a
+> `Settings → Build Tools → Gradle → Gradle JDK`.
+
+## Resum de les proves
+
+Les proves són les de l'apartat 5 de l'enunciat. El detall i les captures són a l'informe.
+
+| # | Prova | Resultat esperat |
+|---|---|---|
+| 1 | Obrir l'app amb connexió | 10 contactes i el títol |
+| 2 | Prémer «Actualitza» | Torna a carregar la llista |
+| 3 | Cercar «Barcelona» amb dades locals | Marta Ferrer, Anna Sala i Clara Vidal |
+| 4 | Cercar una lletra que no hi és | «Cap contacte coincideix amb la cerca» |
+| 5 | Marcar un favorit | Es manté en tornar de la fitxa |
+| 6–7 | Obrir una fila i tornar enrere | Fitxa amb les dades; el favorit es conserva |
+| 8–13 | Botons Trucar, Escriu, Mapa, Web, Alarma i Galeria | S'obre l'app corresponent |
+| 14 | Sense xarxa i «Actualitza» | Dades locals i avís taronja |
+| 15 | Denegar el permís de notificacions | L'app continua funcionant |
+| — | Idiomes (ca, es, en) | Tots els textos traduïts |
+| — | Tema fosc | Interfície llegible amb els colors de `values-night/` |
+| — | Edge-to-edge (API 35) | Res queda sota les barres del sistema ni el teclat |
+
+Verificacions automàtiques fetes:
+
+- `./gradlew assembleDebug` compila sense errors.
+- `./gradlew lintDebug`: 0 errors.
+- Amb `assets/contactes.json`, la cerca «Barcelona» retorna exactament 3 contactes i la cerca
+  buida en retorna 10.
+- `values/`, `values-es/` i `values-en/` tenen exactament les mateixes claus de text.
