@@ -2,703 +2,264 @@
 <html lang="ca">
 <head>
 <meta charset="utf-8">
-<title>Informe Pràctica 1C — Contactes</title>
-<!--
-  Font de l'informe. El PDF es genera amb genera-pdf.ps1 (Chrome sense finestra).
-  Les captures van a informe/captures/ amb els noms que surten a cada figura;
-  si una captura no hi és, el PDF mostra un requadre "Captura pendent".
--->
+<title>Informe Pràctica 1C - Contactes</title>
 <style>
-  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
-  :root {
-    --ink: #1d1d1f; --muted: #5b5b66; --line: #d8d8de; --accent: #1f5fa8;
-    --code-bg: #f5f6f8; --ok: #1b7a3a; --warn: #a35c00;
-  }
-  * { box-sizing: border-box; }
-  body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: #fff;
-         font-size: 10.5pt; line-height: 1.5; margin: 0; }
-  h1, h2, h3 { line-height: 1.25; }
-  h2 { font-size: 15pt; color: var(--accent); border-bottom: 2px solid var(--accent);
-       padding-bottom: 3px; margin: 26px 0 10px; break-after: avoid; }
-  h3 { font-size: 11.5pt; margin: 18px 0 6px; break-after: avoid; }
-  p { margin: 6px 0 8px; }
-  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.2pt;
-         background: var(--code-bg); padding: 0 3px; border-radius: 3px; }
-  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.6pt; line-height: 1.4;
-        background: var(--code-bg); border: 1px solid var(--line); border-left: 3px solid var(--accent);
-        padding: 8px 10px; margin: 6px 0 12px; white-space: pre-wrap; break-inside: avoid; }
-  pre code { background: none; padding: 0; font-size: inherit; }
-  .cm { color: #6a737d; }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 9.6pt; }
-  th, td { border: 1px solid var(--line); padding: 4px 6px; vertical-align: top; text-align: left; }
-  th { background: #eef2f8; }
+  @page { size: A4; margin: 20mm 18mm; }
+  body { font-family: Calibri, Carlito, Arial, sans-serif; font-size: 11pt; line-height: 1.4; color: #000; background: #fff; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 4px; }
+  h2 { font-size: 14pt; margin: 22px 0 8px; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 14px 0 4px; break-after: avoid; }
+  p { margin: 5px 0 8px; text-align: justify; }
+  .capcalera { border-bottom: 1px solid #000; padding-bottom: 8px; margin-bottom: 14px; }
+  .capcalera p { margin: 2px 0; text-align: left; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; }
+  pre { font-family: Consolas, monospace; font-size: 8.8pt; line-height: 1.35; background: #f4f4f4;
+        border: 1px solid #ccc; padding: 6px 8px; margin: 4px 0 10px; white-space: pre-wrap; break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 6px 0 12px; }
+  th, td { border: 1px solid #999; padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: #e8e8e8; }
   tr { break-inside: avoid; }
-  td.num { width: 28px; text-align: center; }
-  td.res { width: 90px; font-weight: 600; }
-  .pendent { color: var(--warn); }
-  .ok { color: var(--ok); }
-  .nota { border: 1px solid var(--line); background: #fafafa; padding: 6px 10px; font-size: 9.6pt;
-          margin: 8px 0 12px; }
-  figure { margin: 10px 0 14px; break-inside: avoid; text-align: center; }
-  figcaption { font-size: 9pt; color: var(--muted); margin-top: 4px; }
-
-  /* Portada */
-  .portada { height: 255mm; display: flex; flex-direction: column; justify-content: center;
-             break-after: page; }
-  .portada .mod { color: var(--muted); font-size: 11pt; margin: 0; }
-  .portada h1 { font-size: 30pt; margin: 10px 0 4px; color: var(--accent); }
-  .portada .sub { font-size: 15pt; margin: 0 0 40px; }
-  .portada dl { display: grid; grid-template-columns: 120px 1fr; gap: 4px 12px; font-size: 11pt; margin: 0; }
-  .portada dt { color: var(--muted); }
-  .portada dd { margin: 0; }
-  .index { break-after: page; }
-  .index ol { line-height: 1.9; }
-
-  /* Captures */
-  .captures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 12px; margin-top: 8px; }
-  .captures figure { margin: 0; }
-  .captures img { width: 100%; max-height: 105mm; object-fit: contain; border: 1px solid var(--line); }
-  .placeholder { height: 95mm; border: 2px dashed #c4c4cc; display: flex; align-items: center;
-                 justify-content: center; text-align: center; color: #8a8a94; font-size: 9pt; padding: 6px; }
+  ul { margin: 4px 0 8px; padding-left: 22px; }
+  figure { margin: 8px 0; text-align: center; break-inside: avoid; }
+  figcaption { font-size: 9.5pt; font-style: italic; }
+  .captures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .captures img { width: 100%; max-height: 110mm; object-fit: contain; border: 1px solid #999; }
+  .placeholder { height: 100mm; border: 1px dashed #999; display: flex; align-items: center; justify-content: center;
+                 font-size: 9pt; color: #777; padding: 4px; }
   .salt { break-before: page; }
 </style>
 </head>
 <body>
 
-<!-- ===================================================== PORTADA -->
-<section class="portada">
-  <p class="mod">Mòdul 0489 · Programació Multimèdia i Dispositius Mòbils (DAM)</p>
-  <h1>Pràctica 1C</h1>
-  <p class="sub">Contactes — informe de la pràctica</p>
-  <dl>
-    <dt>Alumne</dt><dd>Adam Rovira Altadill</dd>
-    <dt>Grup</dt><dd>DAM2B</dd>
-    <dt>Professor</dt><dd>Oriol Carro</dd>
-    <dt>Repositori</dt><dd>github.com/adro158/DAM2B-1C-Rovira-Altadill (privat)</dd>
-    <dt>Data</dt><dd>2 de desembre del 2026</dd>
-  </dl>
-</section>
+<div class="capcalera">
+  <h1>Pràctica 1C - Contactes</h1>
+  <p>Adam Rovira Altadill - DAM2B</p>
+  <p>M0489 Programació Multimèdia i Dispositius Mòbils</p>
+  <p>Repositori: github.com/adro158/DAM2B-1C-Rovira-Altadill</p>
+</div>
 
-<section class="index">
-  <h2>Índex</h2>
-  <ol>
-    <li>Descripció del projecte</li>
-    <li>Estructura de la solució</li>
-    <li>Passos seguits</li>
-    <li>Fragments de codi rellevants</li>
-    <li>Proves de validació</li>
-    <li>Problemes trobats i com s'han resolt</li>
-  </ol>
-</section>
-
-<!-- ===================================================== 1 -->
 <h2>1. Descripció del projecte</h2>
-<p>
-  <strong>Contactes</strong> és una agenda per a Android que carrega una llista de contactes
-  d'Internet (<code>https://jsonplaceholder.typicode.com/users</code>) i, si no hi ha connexió,
-  de la còpia local <code>assets/contactes.json</code>, avisant l'usuari amb una franja taronja.
-  Té dues pantalles. La <strong>pantalla principal</strong> (<code>MainActivity</code>) mostra
-  el títol, un cercador que filtra la llista pel nom, la ciutat o el correu mentre s'escriu, el
-  botó «Actualitza», una barra de progrés i la llista de contactes (inicials en un cercle, nom,
-  ciutat, correu i casella de favorit); quan la càrrega acaba es demana el permís de
-  notificacions i es notifica quants contactes s'han carregat. En prémer una fila s'obre la
-  <strong>fitxa</strong> (<code>ContacteDetallActivity</code>), amb la foto del contacte, les
-  seves dades, la casella de favorit i sis botons que obren altres aplicacions del sistema
-  amb Intents implícits: Trucar, Escriu, Mapa, Web, Alarma i Galeria. L'aplicació està
-  traduïda al català, al castellà i a l'anglès i funciona amb el tema clar i el nocturn.
-</p>
+<p>L'app és una agenda de contactes que es descarrega de jsonplaceholder.typicode.com/users. Si no hi ha
+connexió carrega el fitxer assets/contactes.json i surt un avís taronja. Té dues pantalles: la principal,
+amb un cercador (filtra per nom, ciutat o correu), el botó Actualitza i la llista de contactes amb un
+checkbox de favorit, i la fitxa del contacte, que mostra la foto, les dades i sis botons per trucar,
+enviar un correu, obrir el mapa, obrir la web, posar una alarma i triar una foto de la galeria. Quan acaba
+de carregar demana el permís de notificacions i envia una notificació amb el nombre de contactes.</p>
 
-<!-- ===================================================== 2 -->
 <h2>2. Estructura de la solució</h2>
-<p>El codi és al paquet <code>cat.institut.dam.contactes</code>. Les classes noves són les sis
-primeres; <code>MainActivity</code> i <code>Finestres</code> venien del projecte base.</p>
-
 <table>
-  <tr><th style="width:28%">Classe</th><th>Responsabilitat</th></tr>
-  <tr><td><code>Contacte</code> <em>(data class)</em></td>
-      <td>Model de dades d'un contacte. Calcula les <code>inicials</code>, l'<code>adreçaCompleta</code>
-      i la <code>urlAvatar</code>, i té <code>desDeJson()</code> al <em>companion object</em> per
-      convertir un <code>JSONObject</code> en un <code>Contacte</code>.</td></tr>
-  <tr><td><code>ContactesRepository</code> <em>(object)</em></td>
-      <td>Singleton amb l'estat compartit entre les dues pantalles: la llista de contactes, els
-      favorits (<code>MutableSet&lt;Int&gt;</code>) i les fotos triades (<code>Map&lt;Int, Uri&gt;</code>).
-      Ofereix <code>contacte(id)</code>, <code>actualitza()</code>, <code>cerca()</code>,
-      <code>esFavorit()</code>, <code>alternaFavorit()</code>, <code>desaFoto()</code> i <code>foto()</code>.</td></tr>
-  <tr><td><code>ContactesService</code> <em>(object)</em></td>
-      <td>Accés a les dades: petició HTTP amb <code>HttpURLConnection</code> (<code>desDeXarxa()</code>),
-      lectura de la còpia local (<code>desDeRecurs()</code>), parseig del JSON (<code>parseja()</code>) i
-      baixada d'imatges com a <code>Bitmap</code> (<code>baixaImatge()</code>). Totes les funcions són
-      lentes i es criden des d'un fil de segon pla.</td></tr>
-  <tr><td><code>ContacteAdapter</code></td>
-      <td>Adapter del <code>RecyclerView</code>. El <code>ContacteViewHolder</code> desa les referències
-      de la fila. Rep dos callbacks (<code>onContacteClick</code> i <code>onFavoritClick</code>) perquè
-      sigui l'Activity qui decideixi què fer.</td></tr>
-  <tr><td><code>ContacteDetallActivity</code></td>
-      <td>Fitxa del contacte. Rep l'id per l'Intent, busca el contacte al repositori, baixa l'avatar
-      en segon pla i gestiona els sis Intents implícits i el resultat del selector de fotos.</td></tr>
-  <tr><td><code>Notificacions</code> <em>(object)</em></td>
-      <td>Crea el canal <code>contactes_carregats</code> i mostra la notificació amb el nombre de
-      contactes amb <code>NotificationCompat</code>.</td></tr>
-  <tr><td><code>MainActivity</code></td>
-      <td>Pantalla de la llista: càrrega de dades amb <code>Thread</code> + <code>Handler</code>,
-      cerca, favorits, obertura de la fitxa i flux del permís <code>POST_NOTIFICATIONS</code>.</td></tr>
-  <tr><td><code>Finestres</code> <em>(object, del base)</em></td>
-      <td>Aplica els insets de les barres del sistema i del teclat (edge-to-edge d'Android 15).</td></tr>
+  <tr><th style="width:30%">Classe</th><th>Què fa</th></tr>
+  <tr><td>Contacte</td><td>data class amb les dades del contacte. Té les inicials, l'adreça completa, la url de l'avatar i la funció desDeJson().</td></tr>
+  <tr><td>ContactesRepository</td><td>object amb la llista de contactes, els favorits i les fotos. El fan servir les dues pantalles.</td></tr>
+  <tr><td>ContactesService</td><td>object que fa la petició HTTP, llegeix el JSON local, el parseja i baixa les imatges.</td></tr>
+  <tr><td>ContacteAdapter</td><td>Adapter del RecyclerView amb el seu ViewHolder.</td></tr>
+  <tr><td>ContacteDetallActivity</td><td>La fitxa del contacte amb els intents implícits.</td></tr>
+  <tr><td>Notificacions</td><td>Crea el canal i mostra la notificació.</td></tr>
+  <tr><td>MainActivity</td><td>La llista: càrrega, cerca, favorits i permís de notificacions (venia al projecte base amb els TODO).</td></tr>
 </table>
 
-<p>Layouts nous: <code>item_contacte.xml</code> (la fila) i <code>activity_detall.xml</code>
-(la fitxa, dins d'un <code>ScrollView</code> amb un únic <code>LinearLayout</code> fill).
-Al manifest s'ha declarat <code>ContacteDetallActivity</code> amb <code>android:exported="false"</code>.</p>
-
 <figure>
-<svg viewBox="0 0 760 440" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="11">
-  <defs>
-    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/>
-    </marker>
-  </defs>
-  <style>
-    .box { fill: #f5f8fc; stroke: #1f5fa8; stroke-width: 1.3; }
-    .obj { fill: #fff8ec; stroke: #b5762a; }
-    .t { font-weight: 700; font-size: 12px; }
-    .s { fill: #6b6b75; font-size: 10px; font-style: italic; }
-    .m { font-family: Consolas, monospace; font-size: 10px; fill: #333; }
-    .a { stroke: #1f5fa8; stroke-width: 1.3; fill: none; marker-end: url(#fl); }
-    .l { fill: #1f5fa8; font-size: 10px; }
-  </style>
-
-  <!-- MainActivity -->
-  <rect class="box" x="20" y="20" width="230" height="100" rx="6"/>
-  <text class="t" x="32" y="40">MainActivity</text>
-  <text class="m" x="32" y="60">carrega()</text>
-  <text class="m" x="32" y="75">mostra(llista)</text>
-  <text class="m" x="32" y="90">demanaPermisNotificacions()</text>
-  <text class="m" x="32" y="105">onRequestPermissionsResult()</text>
-
-  <!-- ContacteDetallActivity -->
-  <rect class="box" x="510" y="20" width="230" height="100" rx="6"/>
-  <text class="t" x="522" y="40">ContacteDetallActivity</text>
-  <text class="m" x="522" y="60">EXTRA_ID</text>
-  <text class="m" x="522" y="75">obre(intent)</text>
-  <text class="m" x="522" y="90">baixaAvatar()</text>
-  <text class="m" x="522" y="105">onActivityResult()</text>
-
-  <!-- ContactesRepository -->
-  <rect class="box obj" x="265" y="160" width="230" height="125" rx="6"/>
-  <text class="s" x="277" y="177">«object»</text>
-  <text class="t" x="277" y="193">ContactesRepository</text>
-  <text class="m" x="277" y="212">llista, contacte(id)</text>
-  <text class="m" x="277" y="227">actualitza(novs), cerca(texte)</text>
-  <text class="m" x="277" y="242">esFavorit(id)</text>
-  <text class="m" x="277" y="257">alternaFavorit(id)</text>
-  <text class="m" x="277" y="272">desaFoto(id, uri), foto(id)</text>
-
-  <!-- ContacteAdapter -->
-  <rect class="box" x="20" y="180" width="200" height="70" rx="6"/>
-  <text class="t" x="32" y="200">ContacteAdapter</text>
-  <text class="m" x="32" y="218">ContacteViewHolder</text>
-  <text class="m" x="32" y="233">onBindViewHolder()</text>
-
-  <!-- Finestres -->
-  <rect class="box obj" x="540" y="180" width="200" height="60" rx="6"/>
-  <text class="s" x="552" y="197">«object» (projecte base)</text>
-  <text class="t" x="552" y="213">Finestres</text>
-  <text class="m" x="552" y="230">aplica(activity, arrel)</text>
-
-  <!-- Notificacions -->
-  <rect class="box obj" x="20" y="330" width="200" height="70" rx="6"/>
-  <text class="s" x="32" y="347">«object»</text>
-  <text class="t" x="32" y="363">Notificacions</text>
-  <text class="m" x="32" y="382">mostraContactesCarregats()</text>
-
-  <!-- ContactesService -->
-  <rect class="box obj" x="265" y="330" width="230" height="95" rx="6"/>
-  <text class="s" x="277" y="347">«object»</text>
-  <text class="t" x="277" y="363">ContactesService</text>
-  <text class="m" x="277" y="381">desDeXarxa(), desDeRecurs()</text>
-  <text class="m" x="277" y="396">parseja(text)</text>
-  <text class="m" x="277" y="411">baixaImatge(url)</text>
-
-  <!-- Contacte -->
-  <rect class="box" x="540" y="330" width="200" height="95" rx="6"/>
-  <text class="s" x="552" y="347">«data class»</text>
-  <text class="t" x="552" y="363">Contacte</text>
-  <text class="m" x="552" y="381">inicials, adreçaCompleta</text>
-  <text class="m" x="552" y="396">urlAvatar</text>
-  <text class="m" x="552" y="411">desDeJson(json)</text>
-
-  <!-- Fletxes -->
-  <line class="a" x1="250" y1="55" x2="508" y2="55"/>
-  <text class="l" x="300" y="48">Intent explícit + EXTRA_ID</text>
-
-  <line class="a" x1="110" y1="120" x2="110" y2="178"/>
-  <text class="l" x="116" y="152">crea</text>
-
-  <line class="a" x1="250" y1="112" x2="300" y2="158"/>
-  <text class="l" x="282" y="128">actualitza / cerca</text>
-
-  <line class="a" x1="510" y1="112" x2="462" y2="158"/>
-  <text class="l" x="440" y="128">contacte(id)</text>
-
-  <line class="a" x1="220" y1="215" x2="263" y2="215"/>
-
-  <path class="a" d="M 20 100 L 8 100 L 8 365 L 18 365"/>
-  <text class="l" x="22" y="318" transform="rotate(-90 22 318)">notifica</text>
-
-  <path class="a" d="M 240 120 L 240 378 L 263 378"/>
-  <text class="l" x="255" y="318" transform="rotate(-90 255 318)">carrega()</text>
-
-  <path class="a" d="M 518 120 L 518 345 L 497 345"/>
-  <text class="l" x="532" y="318" transform="rotate(-90 532 318)">baixaImatge()</text>
-
-  <line class="a" x1="495" y1="400" x2="538" y2="400"/>
+<svg viewBox="0 0 640 270" width="88%" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif" font-size="13">
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <g fill="#fff" stroke="#000">
+    <rect x="10" y="10" width="170" height="40"/>
+    <rect x="460" y="10" width="170" height="40"/>
+    <rect x="235" y="110" width="170" height="40"/>
+    <rect x="10" y="110" width="170" height="40"/>
+    <rect x="10" y="210" width="170" height="40"/>
+    <rect x="235" y="210" width="170" height="40"/>
+    <rect x="460" y="210" width="170" height="40"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="95" y="35">MainActivity</text>
+    <text x="545" y="35">ContacteDetallActivity</text>
+    <text x="320" y="135">ContactesRepository</text>
+    <text x="95" y="135">ContacteAdapter</text>
+    <text x="95" y="235">Notificacions</text>
+    <text x="320" y="235">ContactesService</text>
+    <text x="545" y="235">Contacte</text>
+  </g>
+  <g stroke="#000" fill="none" marker-end="url(#f)">
+    <line x1="180" y1="30" x2="458" y2="30"/>
+    <line x1="95" y1="50" x2="95" y2="108"/>
+    <line x1="160" y1="50" x2="270" y2="108"/>
+    <line x1="480" y1="50" x2="370" y2="108"/>
+    <path d="M 10 40 L 0 40 L 0 230 L 8 230"/>
+    <line x1="140" y1="50" x2="290" y2="208"/>
+    <line x1="545" y1="50" x2="380" y2="208"/>
+    <line x1="405" y1="230" x2="458" y2="230"/>
+  </g>
+  <g font-size="11">
+    <text x="250" y="24">Intent amb EXTRA_ID</text>
+  </g>
 </svg>
-<figcaption>Figura 1. Diagrama de classes simplificat: dependències entre les classes de l'app.</figcaption>
+<figcaption>Figura 1. Relació entre les classes</figcaption>
 </figure>
 
-<h3>Flux de la càrrega de dades</h3>
-<figure>
-<svg viewBox="0 0 760 150" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="11">
-  <defs>
-    <marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/>
-    </marker>
-  </defs>
-  <style>
-    .b { fill: #f5f8fc; stroke: #1f5fa8; stroke-width: 1.3; }
-    .d { fill: #fff8ec; stroke: #b5762a; stroke-width: 1.3; }
-    .a2 { stroke: #1f5fa8; stroke-width: 1.3; fill: none; marker-end: url(#fl2); }
-    .c { text-anchor: middle; }
-    .l2 { fill: #1f5fa8; font-size: 10px; }
-  </style>
-  <rect class="b" x="5" y="50" width="110" height="44" rx="6"/>
-  <text class="c" x="60" y="70">carrega()</text><text class="c" x="60" y="85" font-size="10">fil principal</text>
-
-  <rect class="b" x="150" y="50" width="120" height="44" rx="6"/>
-  <text class="c" x="210" y="70">Thread { … }</text><text class="c" x="210" y="85" font-size="10">segon pla</text>
-
-  <rect class="d" x="310" y="8" width="150" height="40" rx="6"/>
-  <text class="c" x="385" y="25">desDeXarxa()</text><text class="c" x="385" y="40" font-size="10">HTTP GET /users</text>
-
-  <rect class="d" x="310" y="98" width="150" height="40" rx="6"/>
-  <text class="c" x="385" y="115">desDeRecurs()</text><text class="c" x="385" y="130" font-size="10">assets/contactes.json</text>
-
-  <rect class="b" x="495" y="50" width="120" height="44" rx="6"/>
-  <text class="c" x="555" y="70">filPrincipal.post</text><text class="c" x="555" y="85" font-size="10">Handler</text>
-
-  <rect class="b" x="645" y="40" width="110" height="64" rx="6"/>
-  <text class="c" x="700" y="60">actualitza()</text><text class="c" x="700" y="75">llista + avís</text><text class="c" x="700" y="90">permís / notif.</text>
-
-  <line class="a2" x1="115" y1="72" x2="148" y2="72"/>
-  <path class="a2" d="M 270 62 L 290 62 L 290 28 L 308 28"/>
-  <path class="a2" d="M 385 48 L 385 96"/><text class="l2" x="390" y="77">si falla</text>
-  <path class="a2" d="M 460 28 L 480 28 L 480 62 L 493 62"/>
-  <path class="a2" d="M 460 118 L 480 118 L 480 82 L 493 82"/>
-  <line class="a2" x1="615" y1="72" x2="643" y2="72"/>
-</svg>
-<figcaption>Figura 2. La petició es fa en un fil de segon pla; si la xarxa falla es llegeix la còpia local, i el resultat torna al fil principal amb el <code>Handler</code>.</figcaption>
-</figure>
-
-<!-- ===================================================== 3 -->
 <h2>3. Passos seguits</h2>
-<p>He resolt la pràctica de baix a dalt: primer les classes que no depenen de cap altra i, al
-final, les pantalles que les fan servir. Així cada pas es podia compilar sobre el que ja estava
-fet. Cada part és un commit separat al repositori:</p>
+<p>He anat fent la pràctica en l'ordre de l'enunciat, començant per les classes que no depenen de
+cap altra: primer el model Contacte, després ContactesService i ContactesRepository, després la fila
+i l'adapter, després els TODO de MainActivity amb la notificació i, al final, la fitxa i el manifest.
+D'aquesta manera podia anar compilant a cada pas. He fet un commit per a cada part.</p>
+<p>Per compartir les dades entre les dues pantalles faig servir un object (ContactesRepository) i
+l'Intent. Quan es prem una fila, l'Intent només porta l'id del contacte i la fitxa el busca al
+repositori amb firstOrNull. No passo l'objecte sencer perquè hauria de ser Parcelable, i a més així
+les dues pantalles treballen amb les mateixes dades. Per exemple, si marco un favorit a la fitxa,
+en tornar a la llista també surt marcat.</p>
 
-<table>
-  <tr><th class="num">#</th><th style="width:30%">Commit</th><th>Què s'hi fa i per què en aquest ordre</th></tr>
-  <tr><td class="num">1</td><td>Projecte base de la pràctica 1C</td>
-      <td>Punt de partida: el projecte base tal com el dona el professorat, per poder veure després
-      els canvis de cada pas.</td></tr>
-  <tr><td class="num">2</td><td>Afegeix el model Contacte</td>
-      <td><code>Contacte.kt</code>. És la base de tot: el servei, el repositori, l'adapter i la
-      fitxa treballen amb aquesta classe. Inclou <code>desDeJson()</code> perquè el format del JSON
-      només s'hagi de conèixer en un lloc.</td></tr>
-  <tr><td class="num">3</td><td>Afegeix ContactesService</td>
-      <td><code>ContactesService.kt</code> i <code>ContactesRepository.kt</code>. Amb el model fet ja
-      es podia llegir el JSON (de la xarxa i de la còpia local) i guardar-lo al repositori.</td></tr>
-  <tr><td class="num">4</td><td>Afegeix la fila i l'adapter del RecyclerView</td>
-      <td><code>item_contacte.xml</code> i <code>ContacteAdapter.kt</code>. Calien abans de tocar
-      <code>MainActivity</code>, que els fa servir al TODO 1.</td></tr>
-  <tr><td class="num">5</td><td>Càrrega de dades, cerca, favorits i notificació a MainActivity</td>
-      <td>Els TODO 1–6 de <code>MainActivity</code> i <code>Notificacions.kt</code>. En aquest punt la
-      pantalla principal ja era funcional i es podia provar sola.</td></tr>
-  <tr><td class="num">6</td><td>Afegeix la fitxa del contacte amb els Intents implícits</td>
-      <td><code>activity_detall.xml</code>, <code>ContacteDetallActivity.kt</code>, el clic de la fila
-      i el TODO 7 del manifest. Va al final perquè depèn de tot el que hi ha abans.</td></tr>
-</table>
+<h2>4. Fragments de codi</h2>
 
-<h3>Com es comparteixen les dades entre les dues pantalles</h3>
-<p>He combinat les dues opcions que proposa l'enunciat:</p>
-<ul>
-  <li><strong>Un singleton (<code>object ContactesRepository</code>)</strong> guarda la llista de
-  contactes, els favorits i les fotos. <code>MainActivity</code> hi desa la llista quan la càrrega
-  acaba, i les dues pantalles hi llegeixen i escriuen els favorits. Com que només n'hi ha una
-  instància, un favorit marcat a la fitxa es veu també a la llista en tornar-hi.</li>
-  <li><strong>Un Intent explícit amb un extra (<code>EXTRA_ID</code>)</strong> obre la fitxa.
-  L'Intent només transporta l'<code>id</code> (un <code>Int</code>), no l'objecte sencer: així no
-  cal fer <code>Contacte</code> <em>Parcelable</em>, l'Intent és més senzill de llegir, i la fitxa
-  sempre treballa amb les dades actuals del repositori. La fitxa busca el contacte amb
-  <code>ContactesRepository.contacte(id)</code> (<code>firstOrNull</code>) i, si no el troba, avisa
-  amb un Toast i es tanca amb <code>finish()</code>.</li>
-</ul>
-<p>He triat aquesta combinació perquè és la que demana la pràctica i perquè per a una app petita
-és la més simple. L'inconvenient és que el repositori és global i viu només en memòria: si el
-sistema mata el procés, la llista, els favorits i les fotos es perden. La millora natural seria un
-<code>ViewModel</code> i una base de dades local.</p>
+<h3>Model i conversió del JSON</h3>
+<pre>fun desDeJson(json: JSONObject): Contacte {
+    val adreça = json.getJSONObject("address")
+    val geo = adreça.getJSONObject("geo")
+    return Contacte(
+        id = json.getInt("id"),
+        nom = json.getString("name"),
+        username = json.getString("username"),
+        email = json.getString("email"),
+        telefon = json.getString("phone"),
+        web = json.optString("website"),
+        carrer = adreça.getString("street"),
+        ciutat = adreça.getString("city"),
+        codiPostal = adreça.getString("zipcode"),
+        latitud = geo.optString("lat").toDoubleOrNull() ?: 0.0,
+        longitud = geo.optString("lng").toDoubleOrNull() ?: 0.0
+    )
+}</pre>
 
-<!-- ===================================================== 4 -->
-<h2>4. Fragments de codi rellevants</h2>
-
-<h3>4.1 Model de dades i conversió del JSON</h3>
-<pre><code>data class Contacte(
-    val id: Int, val nom: String, val username: String, val email: String,
-    val telefon: String, val web: String, val carrer: String, val ciutat: String,
-    val codiPostal: String, val latitud: Double, val longitud: Double
-) {
-    <span class="cm">/** Les inicials (fins a dues paraules) per al cercle de la fila. */</span>
-    val inicials: String
-        get() = nom.split(" ")
-            .filter { it.isNotBlank() }
-            .take(2)
-            .joinToString("") { it.first().uppercase() }
-
-    val adreçaCompleta: String
-        get() = "$carrer, $ciutat $codiPostal"
-
-    val urlAvatar: String
-        get() = "https://i.pravatar.cc/300?u=$username"
-
-    companion object {
-        <span class="cm">/** Converteix un objecte JSON del servidor en un Contacte. */</span>
-        fun desDeJson(json: JSONObject): Contacte {
-            val adreça = json.getJSONObject("address")
-            val geo = adreça.getJSONObject("geo")
-            return Contacte(
-                id = json.getInt("id"),
-                nom = json.getString("name"),
-                username = json.getString("username"),
-                email = json.getString("email"),
-                telefon = json.getString("phone"),
-                web = json.optString("website"),
-                carrer = adreça.getString("street"),
-                ciutat = adreça.getString("city"),
-                codiPostal = adreça.getString("zipcode"),
-                latitud = geo.optString("lat").toDoubleOrNull() ?: 0.0,
-                longitud = geo.optString("lng").toDoubleOrNull() ?: 0.0
-            )
+<h3>Càrrega de dades (HTTP i còpia local)</h3>
+<pre>Thread {
+    val resultat = try {
+        Pair(ContactesService.desDeXarxa(), false)
+    } catch (e: Exception) {
+        try { Pair(ContactesService.desDeRecurs(this), true) } catch (e2: Exception) { null }
+    }
+    filPrincipal.post {
+        pbCarga.visibility = View.GONE
+        if (resultat != null) {
+            ContactesRepository.actualitza(resultat.first)
+            txtAvis.visibility = if (resultat.second) View.VISIBLE else View.GONE
+            mostra(ContactesRepository.cerca(etCerca.text.toString()))
+            ...
         }
     }
-}</code></pre>
-<p>Els camps obligatoris es llegeixen amb <code>getString()</code>, perquè si el format canvia
-l'error aparegui de seguida. La latitud i la longitud arriben com a text (<code>"41.3874"</code>),
-per això es converteixen amb <code>toDoubleOrNull()</code>.</p>
+}.start()</pre>
+<p>desDeXarxa() fa un GET amb HttpURLConnection i desDeRecurs() llegeix assets/contactes.json.
+Les dues criden parseja(), que recorre el JSONArray i fa desDeJson() de cada objecte.</p>
 
-<h3>4.2 Càrrega de dades: HTTP i còpia local</h3>
-<pre><code><span class="cm">// ContactesService.kt</span>
-fun desDeXarxa(): List&lt;Contacte&gt; {
-    val connexio = URL(URL_CONTACTES).openConnection() as HttpURLConnection
-    try {
-        connexio.requestMethod = "GET"
-        connexio.connectTimeout = 8000
-        connexio.readTimeout = 8000
-        if (connexio.responseCode != HttpURLConnection.HTTP_OK) {
-            throw IllegalStateException("El servidor ha respost amb ${connexio.responseCode}")
-        }
-        val text = connexio.inputStream.bufferedReader().use { it.readText() }
-        return parseja(text)
-    } finally {
-        connexio.disconnect()
-    }
+<h3>Adapter</h3>
+<pre>override fun onBindViewHolder(holder: ContacteViewHolder, position: Int) {
+    val contacte = contactes[position]
+    holder.tvInicials.text = contacte.inicials
+    holder.tvNom.text = contacte.nom
+    holder.tvCiutat.text = contacte.ciutat
+    holder.tvCorreu.text = contacte.email
+
+    holder.chkFavorit.setOnCheckedChangeListener(null)
+    holder.chkFavorit.isChecked = ContactesRepository.esFavorit(contacte.id)
+    holder.chkFavorit.setOnCheckedChangeListener { _, _ -> onFavoritClick(contacte) }
+
+    holder.itemView.setOnClickListener { onContacteClick(contacte) }
+}</pre>
+
+<h3>Intent implícit i ActivityNotFoundException</h3>
+<pre>findViewById&lt;Button&gt;(R.id.btnTrucar).setOnClickListener {
+    obre(Intent(Intent.ACTION_DIAL, Uri.parse("tel:${Uri.encode(contacte.telefon)}")))
 }
 
-fun desDeRecurs(context: Context): List&lt;Contacte&gt; {
-    val text = context.assets.open("contactes.json").bufferedReader().use { it.readText() }
-    return parseja(text)
-}</code></pre>
-
-<pre><code><span class="cm">// MainActivity.kt — la feina lenta va a un fil secundari i el resultat torna amb el Handler</span>
-private val filPrincipal = Handler(Looper.getMainLooper())
-
-private fun carrega() {
-    pbCarga.visibility = View.VISIBLE
-    btnActualitza.isEnabled = false
-
-    Thread {
-        <span class="cm">// Parell: (contactes, s'ha fet servir la còpia local?). null si tot falla.</span>
-        val resultat: Pair&lt;List&lt;Contacte&gt;, Boolean&gt;? = try {
-            Pair(ContactesService.desDeXarxa(), false)
-        } catch (e: Exception) {
-            try { Pair(ContactesService.desDeRecurs(this), true) } catch (e2: Exception) { null }
-        }
-
-        filPrincipal.post {
-            pbCarga.visibility = View.GONE
-            btnActualitza.isEnabled = true
-            if (resultat == null) {
-                Toast.makeText(this, R.string.error_carrega, Toast.LENGTH_LONG).show()
-            } else {
-                val (contactes, senseXarxa) = resultat
-                ContactesRepository.actualitza(contactes)
-                txtAvis.visibility = if (senseXarxa) View.VISIBLE else View.GONE
-                mostra(ContactesRepository.cerca(etCerca.text.toString()))
-                <span class="cm">// Primer carreguem, després demanem el permís i notifiquem.</span>
-                if (tePermisNotificacions()) {
-                    Notificacions.mostraContactesCarregats(this, contactes.size)
-                } else {
-                    demanaPermisNotificacions()
-                }
-            }
-        }
-    }.start()
-}</code></pre>
-<p>El botó «Actualitza» es desactiva mentre dura la càrrega per no llançar dues peticions alhora.
-En tornar a carregar es reaplica el text del cercador, perquè la llista no perdi el filtre.</p>
-
-<h3>4.3 L'adapter del RecyclerView</h3>
-<pre><code>class ContacteAdapter(
-    private val onContacteClick: (Contacte) -&gt; Unit,
-    private val onFavoritClick: (Contacte) -&gt; Unit
-) : RecyclerView.Adapter&lt;ContacteAdapter.ContacteViewHolder&gt;() {
-
-    private var contactes: List&lt;Contacte&gt; = emptyList()
-
-    fun actualitza(novs: List&lt;Contacte&gt;) {
-        contactes = novs
-        notifyDataSetChanged()
-    }
-
-    class ContacteViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val tvInicials: TextView = itemView.findViewById(R.id.tvInicials)
-        val tvNom: TextView = itemView.findViewById(R.id.tvNom)
-        val tvCiutat: TextView = itemView.findViewById(R.id.tvCiutat)
-        val tvCorreu: TextView = itemView.findViewById(R.id.tvCorreu)
-        val chkFavorit: CheckBox = itemView.findViewById(R.id.chkFavorit)
-    }
-
-    override fun onBindViewHolder(holder: ContacteViewHolder, position: Int) {
-        val contacte = contactes[position]
-        holder.tvInicials.text = contacte.inicials
-        holder.tvNom.text = contacte.nom
-        holder.tvCiutat.text = contacte.ciutat
-        holder.tvCorreu.text = contacte.email
-
-        <span class="cm">// Treure el listener abans de posar el valor: si no, en reciclar la
-        // vista es dispararia el callback i es marcaria el favorit equivocat.</span>
-        holder.chkFavorit.setOnCheckedChangeListener(null)
-        holder.chkFavorit.isChecked = ContactesRepository.esFavorit(contacte.id)
-        holder.chkFavorit.setOnCheckedChangeListener { _, _ -&gt; onFavoritClick(contacte) }
-
-        holder.itemView.setOnClickListener { onContacteClick(contacte) }
-    }
-
-    override fun getItemCount(): Int = contactes.size
-}</code></pre>
-
-<p>La cerca es fa al repositori i, amb el text buit, torna tots els contactes:</p>
-<pre><code>fun cerca(texte: String): List&lt;Contacte&gt; {
-    val q = texte.trim()
-    if (q.isEmpty()) return llista
-    return contactes.filter {
-        it.nom.contains(q, ignoreCase = true) ||
-            it.ciutat.contains(q, ignoreCase = true) ||
-            it.email.contains(q, ignoreCase = true)
-    }
-}</code></pre>
-
-<h3>4.4 Intent implícit i ActivityNotFoundException</h3>
-<pre><code><span class="cm">/** Obre un Intent implícit; si no hi ha cap app que el pugui atendre, avisa. */</span>
 private fun obre(intent: Intent) {
     try {
         startActivity(intent)
     } catch (e: ActivityNotFoundException) {
         Toast.makeText(this, R.string.error_app_no_disponible, Toast.LENGTH_LONG).show()
     }
+}</pre>
+
+<h3>Permís de notificacions</h3>
+<pre>// després de carregar la llista
+if (tePermisNotificacions()) {
+    Notificacions.mostraContactesCarregats(this, contactes.size)
+} else {
+    demanaPermisNotificacions()   // requestPermissions(arrayOf(POST_NOTIFICATIONS), ...)
 }
 
-findViewById&lt;Button&gt;(R.id.btnMapa).setOnClickListener {
-    val etiqueta = Uri.encode(contacte.nom)
-    val posicio = "${contacte.latitud},${contacte.longitud}"
-    obre(Intent(Intent.ACTION_VIEW, Uri.parse("geo:$posicio?q=$posicio($etiqueta)")))
-}
-
-findViewById&lt;Button&gt;(R.id.btnWeb).setOnClickListener {
-    var web = contacte.web
-    if (!web.startsWith("http")) web = "https://$web"   <span class="cm">// el servidor torna "hildegard.org"</span>
-    obre(Intent(Intent.ACTION_VIEW, Uri.parse(web)))
-}</code></pre>
-<p>Els sis botons passen per la mateixa funció <code>obre()</code>, de manera que cap d'ells pot
-fer petar l'app si el dispositiu no té l'aplicació corresponent. El telèfon es passa per
-<code>Uri.encode()</code> perquè els números de l'API porten espais, parèntesis i extensions
-(<code>x56442</code>).</p>
-
-<h3>4.5 Gestió del permís de notificacions</h3>
-<pre><code>private fun tePermisNotificacions(): Boolean {
-    if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.TIRAMISU) return true
-    return ContextCompat.checkSelfPermission(
-        this, Manifest.permission.POST_NOTIFICATIONS
-    ) == PackageManager.PERMISSION_GRANTED
-}
-
-private fun demanaPermisNotificacions() {
-    if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.TIRAMISU) return
-    val permissio = Manifest.permission.POST_NOTIFICATIONS
-    if (ContextCompat.checkSelfPermission(this, permissio) == PackageManager.PERMISSION_GRANTED) return
-    requestPermissions(arrayOf(permissio), REQUEST_NOTIFICACIONS)
-}
-
-override fun onRequestPermissionsResult(
-    requestCode: Int, permissions: Array&lt;out String&gt;, grantResults: IntArray
-) {
+override fun onRequestPermissionsResult(requestCode: Int, permissions: Array&lt;out String&gt;, grantResults: IntArray) {
     super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     if (requestCode == REQUEST_NOTIFICACIONS) {
-        val concedit = grantResults.isNotEmpty() &amp;&amp;
-            grantResults[0] == PackageManager.PERMISSION_GRANTED
-        if (concedit) {
+        if (grantResults.isNotEmpty() &amp;&amp; grantResults[0] == PackageManager.PERMISSION_GRANTED) {
             Notificacions.mostraContactesCarregats(this, ContactesRepository.llista.size)
         } else {
             Toast.makeText(this, R.string.permis_denegada, Toast.LENGTH_LONG).show()
         }
     }
-}</code></pre>
-<p>El permís no es demana a <code>onCreate()</code> sinó quan la llista s'ha carregat, per tal que
-el diàleg tingui un motiu visible. Si l'usuari el denega, només es mostra un Toast i la llista
-continua funcionant. A <code>Notificacions</code> es torna a comprovar
-<code>areNotificationsEnabled()</code> abans de notificar.</p>
+}</pre>
 
-<!-- ===================================================== 5 -->
-<h2 class="salt">5. Proves de validació</h2>
-<p>Proves de l'apartat 5 de l'enunciat. Les captures de cada prova són al final de l'apartat.</p>
-
-<h3>5.1 Casos funcionals</h3>
+<h2 class="salt">5. Proves</h2>
 <table>
-  <tr><th class="num">#</th><th style="width:30%">Què es prova</th><th>Resultat esperat</th><th class="res">Resultat</th></tr>
-  <tr><td class="num">1</td><td>Obrir l'app amb connexió</td><td>Es mostren 10 contactes i el títol</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">2</td><td>Prémer «Actualitza»</td><td>Torna a carregar la llista</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">3</td><td>Amb les dades locals, cercar «Barcelona»</td><td>Només Marta Ferrer, Anna Sala i Clara Vidal</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">4</td><td>Escriure una lletra que no hi és</td><td>«Cap contacte coincideix amb la cerca»</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">5</td><td>Marcar un favorit</td><td>Queda marcat i es manté en tornar de la fitxa</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">6</td><td>Prémer una fila</td><td>S'obre la fitxa amb les dades del contacte</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">7</td><td>Tornar enrere</td><td>La llista torna amb el favorit marcat</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">8</td><td>Prémer «Trucar»</td><td>S'obre el marcador amb el número</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">9</td><td>Prémer «Escriu»</td><td>S'obre el correu amb el destinatari</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">10</td><td>Prémer «Mapa»</td><td>S'obre el mapa a la posició del contacte</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">11</td><td>Prémer «Web»</td><td>S'obre el navegador a la pàgina del contacte</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">12</td><td>Prémer «Alarma»</td><td>S'obre l'aplicació d'alarmes</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">13</td><td>Prémer «Galeria» i triar una foto</td><td>La foto es mostra i s'hi manté durant la sessió</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">14</td><td>Desconnectar la xarxa i prémer «Actualitza»</td><td>Dades locals i avís taronja</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">15</td><td>Denegar el permís de notificacions</td><td>L'app continua funcionant, sense notificació</td><td class="res pendent">Pendent</td></tr>
+  <tr><th style="width:5%">#</th><th style="width:42%">Prova</th><th>Resultat</th></tr>
+  <tr><td>1</td><td>Obrir l'app amb connexió</td><td>Pendent</td></tr>
+  <tr><td>2</td><td>Prémer Actualitza</td><td>Pendent</td></tr>
+  <tr><td>3</td><td>Cercar "Barcelona" amb les dades locals</td><td>Pendent</td></tr>
+  <tr><td>4</td><td>Cercar una lletra que no hi és</td><td>Pendent</td></tr>
+  <tr><td>5</td><td>Marcar un favorit</td><td>Pendent</td></tr>
+  <tr><td>6</td><td>Prémer una fila</td><td>Pendent</td></tr>
+  <tr><td>7</td><td>Tornar enrere</td><td>Pendent</td></tr>
+  <tr><td>8</td><td>Trucar</td><td>Pendent</td></tr>
+  <tr><td>9</td><td>Escriu</td><td>Pendent</td></tr>
+  <tr><td>10</td><td>Mapa</td><td>Pendent</td></tr>
+  <tr><td>11</td><td>Web</td><td>Pendent</td></tr>
+  <tr><td>12</td><td>Alarma</td><td>Pendent</td></tr>
+  <tr><td>13</td><td>Galeria</td><td>Pendent</td></tr>
+  <tr><td>14</td><td>Sense xarxa i Actualitza</td><td>Pendent</td></tr>
+  <tr><td>15</td><td>Denegar el permís de notificacions</td><td>Pendent</td></tr>
+  <tr><td>-</td><td>Idiomes (castellà, anglès, català)</td><td>Pendent</td></tr>
+  <tr><td>-</td><td>Tema fosc</td><td>Pendent</td></tr>
+  <tr><td>-</td><td>Edge-to-edge en API 35</td><td>Pendent</td></tr>
 </table>
 
-<h3>5.2 Idioma, tema i edge-to-edge</h3>
-<table>
-  <tr><th class="num">#</th><th style="width:30%">Què es prova</th><th>Resultat esperat</th><th class="res">Resultat</th></tr>
-  <tr><td class="num">16</td><td>Sistema en castellà</td><td>Tots els textos en castellà</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">17</td><td>Sistema en anglès</td><td>Tots els textos en anglès</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">18</td><td>Tornar al català</td><td>Tots els textos en català</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">19</td><td>Tema fosc: llista</td><td>Llegible, amb els colors de <code>values-night/</code></td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">20</td><td>Tema fosc: fitxa i botons</td><td>Llegible, amb els colors de <code>values-night/</code></td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">21</td><td>API 35: títol</td><td>No queda sota la barra d'estat</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">22</td><td>API 35: final de la fitxa</td><td>El botó «Galeria» queda sencer sobre la barra de navegació</td><td class="res pendent">Pendent</td></tr>
-  <tr><td class="num">23</td><td>API 35: teclat obert</td><td>La llista no queda tapada pel teclat</td><td class="res pendent">Pendent</td></tr>
-</table>
-
-<h3>5.3 Verificacions fetes fora del dispositiu</h3>
-<table>
-  <tr><th style="width:45%">Verificació</th><th>Resultat</th></tr>
-  <tr><td><code>./gradlew assembleDebug</code></td><td class="ok">Compila sense errors</td></tr>
-  <tr><td><code>./gradlew lintDebug</code></td><td class="ok">0 errors (només avisos de versions noves de dependències i d'estil)</td></tr>
-  <tr><td>Cerca «Barcelona» sobre <code>assets/contactes.json</code></td><td class="ok">3 contactes: Marta Ferrer, Anna Sala i Clara Vidal</td></tr>
-  <tr><td>Cerca buida sobre <code>assets/contactes.json</code></td><td class="ok">10 contactes</td></tr>
-  <tr><td>Resposta de <code>jsonplaceholder.typicode.com/users</code></td><td class="ok">10 usuaris, cap a Barcelona, mateix esquema que el fitxer local</td></tr>
-  <tr><td>Claus de <code>values/</code>, <code>values-es/</code> i <code>values-en/</code></td><td class="ok">Les tres tenen exactament les mateixes claus</td></tr>
-</table>
-
-<h3>5.4 Captures de pantalla</h3>
 <div class="captures">
-  <figure><img src="captures/prova-01.png" alt=""><figcaption>1. Llista amb connexió</figcaption></figure>
-  <figure><img src="captures/prova-02.png" alt=""><figcaption>2. Actualitza (barra de progrés)</figcaption></figure>
-  <figure><img src="captures/prova-03.png" alt=""><figcaption>3. Cerca «Barcelona» (dades locals)</figcaption></figure>
-  <figure><img src="captures/prova-04.png" alt=""><figcaption>4. Cerca sense resultats</figcaption></figure>
-  <figure><img src="captures/prova-05.png" alt=""><figcaption>5. Favorit marcat</figcaption></figure>
-  <figure><img src="captures/prova-06.png" alt=""><figcaption>6. Fitxa del contacte</figcaption></figure>
-  <figure><img src="captures/prova-07.png" alt=""><figcaption>7. Tornada a la llista amb el favorit</figcaption></figure>
-  <figure><img src="captures/prova-08.png" alt=""><figcaption>8. Trucar: marcador</figcaption></figure>
-  <figure><img src="captures/prova-09.png" alt=""><figcaption>9. Escriu: correu</figcaption></figure>
-  <figure><img src="captures/prova-10.png" alt=""><figcaption>10. Mapa</figcaption></figure>
-  <figure><img src="captures/prova-11.png" alt=""><figcaption>11. Web: navegador</figcaption></figure>
-  <figure><img src="captures/prova-12.png" alt=""><figcaption>12. Alarma</figcaption></figure>
-  <figure><img src="captures/prova-13.png" alt=""><figcaption>13. Foto triada de la galeria</figcaption></figure>
-  <figure><img src="captures/prova-14.png" alt=""><figcaption>14. Sense xarxa: avís taronja</figcaption></figure>
-  <figure><img src="captures/prova-15.png" alt=""><figcaption>15. Permís denegat</figcaption></figure>
-  <figure><img src="captures/prova-16.png" alt=""><figcaption>16. Castellà</figcaption></figure>
-  <figure><img src="captures/prova-17.png" alt=""><figcaption>17. Anglès</figcaption></figure>
-  <figure><img src="captures/prova-18.png" alt=""><figcaption>18. Català</figcaption></figure>
-  <figure><img src="captures/prova-19.png" alt=""><figcaption>19. Tema fosc: llista</figcaption></figure>
-  <figure><img src="captures/prova-20.png" alt=""><figcaption>20. Tema fosc: fitxa</figcaption></figure>
-  <figure><img src="captures/prova-21.png" alt=""><figcaption>21. API 35: títol</figcaption></figure>
-  <figure><img src="captures/prova-22.png" alt=""><figcaption>22. API 35: final de la fitxa</figcaption></figure>
-  <figure><img src="captures/prova-23.png" alt=""><figcaption>23. API 35: teclat obert</figcaption></figure>
+  <figure><img src="captures/prova-01.png" alt=""><figcaption>Llista amb connexió</figcaption></figure>
+  <figure><img src="captures/prova-03.png" alt=""><figcaption>Cerca "Barcelona"</figcaption></figure>
+  <figure><img src="captures/prova-04.png" alt=""><figcaption>Cerca sense resultats</figcaption></figure>
+  <figure><img src="captures/prova-06.png" alt=""><figcaption>Fitxa</figcaption></figure>
+  <figure><img src="captures/prova-07.png" alt=""><figcaption>Favorit en tornar</figcaption></figure>
+  <figure><img src="captures/prova-08.png" alt=""><figcaption>Trucar</figcaption></figure>
+  <figure><img src="captures/prova-09.png" alt=""><figcaption>Escriu</figcaption></figure>
+  <figure><img src="captures/prova-10.png" alt=""><figcaption>Mapa</figcaption></figure>
+  <figure><img src="captures/prova-11.png" alt=""><figcaption>Web</figcaption></figure>
+  <figure><img src="captures/prova-12.png" alt=""><figcaption>Alarma</figcaption></figure>
+  <figure><img src="captures/prova-13.png" alt=""><figcaption>Foto de la galeria</figcaption></figure>
+  <figure><img src="captures/prova-14.png" alt=""><figcaption>Sense xarxa</figcaption></figure>
+  <figure><img src="captures/prova-15.png" alt=""><figcaption>Permís denegat</figcaption></figure>
+  <figure><img src="captures/prova-16.png" alt=""><figcaption>Castellà</figcaption></figure>
+  <figure><img src="captures/prova-17.png" alt=""><figcaption>Anglès</figcaption></figure>
+  <figure><img src="captures/prova-19.png" alt=""><figcaption>Tema fosc (llista)</figcaption></figure>
+  <figure><img src="captures/prova-20.png" alt=""><figcaption>Tema fosc (fitxa)</figcaption></figure>
+  <figure><img src="captures/prova-22.png" alt=""><figcaption>Final de la fitxa en API 35</figcaption></figure>
 </div>
 
-<!-- ===================================================== 6 -->
-<h2 class="salt">6. Problemes trobats i com s'han resolt</h2>
-
-<h3>6.1 L'app petava en prémer «Alarma» (SecurityException)</h3>
-<p><strong>Símptoma.</strong> Tots els botons de la fitxa funcionaven menys «Alarma»: en prémer-lo
-l'aplicació es tancava, tot i que la crida estava dins del <code>try/catch</code> de
-<code>ActivityNotFoundException</code>.</p>
-<p><strong>Detecció.</strong> Al Logcat l'excepció no era <code>ActivityNotFoundException</code> sinó
-una <code>SecurityException</code> (<em>Permission Denial … requires
-com.android.alarm.permission.SET_ALARM</em>). L'aplicació de rellotge sí que existia, però
-exigeix que qui li envia <code>AlarmClock.ACTION_SET_ALARM</code> tingui el permís
-<code>SET_ALARM</code>. Com que és una altra excepció, el <code>catch</code> no l'agafava.</p>
-<p><strong>Solució.</strong> Declarar el permís al manifest. És un permís normal, així que no cal
-demanar-lo en temps d'execució:</p>
-<pre><code>&lt;!-- Permís normal: l'aplicació d'alarmes l'exigeix per posar una alarma. --&gt;
-&lt;uses-permission android:name="com.android.alarm.permission.SET_ALARM" /&gt;</code></pre>
-
-<h3>6.2 El favorit marcat a la fitxa no es veia a la llista</h3>
-<p><strong>Símptoma.</strong> Si es marcava un contacte com a favorit des de la fitxa i es tornava
-enrere, la casella de la llista seguia desmarcada fins que es feia scroll o es cercava alguna
-cosa (prova 7).</p>
-<p><strong>Detecció.</strong> El repositori sí que tenia el favorit guardat (en tornar a obrir la
-fitxa sortia marcat). El problema era que <code>MainActivity</code> no es recrea en tornar de la
-fitxa: només passa per <code>onResume()</code>, i les files visibles no s'havien tornat a pintar.</p>
-<p><strong>Solució.</strong> Repintar la llista a <code>onResume()</code>. Com que
-<code>onBindViewHolder</code> llegeix el favorit del repositori, n'hi ha prou amb notificar
-l'adapter:</p>
-<pre><code>override fun onResume() {
-    super.onResume()
-    rvContactes.adapter?.notifyDataSetChanged()
-}</code></pre>
-
-<h3>6.3 L'avatar de la xarxa tapava la foto de la galeria</h3>
-<p><strong>Símptoma.</strong> En obrir la fitxa i triar ràpidament una foto de la galeria, a
-vegades la foto triada desapareixia i tornava a sortir l'avatar de <code>pravatar.cc</code>.</p>
-<p><strong>Detecció.</strong> La descàrrega de l'avatar es fa en un fil de segon pla i, amb una
-xarxa lenta, podia acabar <em>després</em> que l'usuari triés la foto. En aquell moment el
-<code>filPrincipal.post</code> posava el <code>Bitmap</code> descarregat a sobre.</p>
-<p><strong>Solució.</strong> Abans de mostrar l'avatar, comprovar que l'Activity segueix viva i que
-l'usuari no ha triat cap foto entretant:</p>
-<pre><code>filPrincipal.post {
-    if (bitmap != null &amp;&amp; !isFinishing &amp;&amp; ContactesRepository.foto(contacte.id) == null) {
-        mostraFoto()
-        ivFoto.setImageBitmap(bitmap)
-    }
-}</code></pre>
+<h2>6. Problemes trobats</h2>
+<p><b>L'alarma feia petar l'app.</b> Tots els botons de la fitxa anaven bé menys el de l'alarma, que
+tancava l'app tot i tenir el try/catch. Mirant el Logcat vaig veure que l'error no era
+ActivityNotFoundException sinó una SecurityException que deia que faltava el permís
+com.android.alarm.permission.SET_ALARM. L'aplicació del rellotge demana aquest permís per posar
+alarmes. Ho vaig arreglar afegint-lo al manifest. És un permís normal, així que no s'ha de demanar
+a l'usuari.</p>
+<p><b>El favorit no s'actualitzava a la llista.</b> Si marcava un favorit des de la fitxa i tornava
+enrere, a la llista sortia desmarcat fins que feia scroll. El repositori sí que el tenia guardat,
+però la llista no es tornava a pintar perquè MainActivity no es crea de nou, només passa per
+onResume(). Ho vaig solucionar fent notifyDataSetChanged() a onResume().</p>
 
 <script>
-  // Si falta una captura, es mostra un requadre amb el nom del fitxer esperat.
   document.querySelectorAll('.captures img').forEach(function (img) {
-    function substitueix() {
-      var div = document.createElement('div');
-      div.className = 'placeholder';
-      div.textContent = 'Captura pendent: ' + img.getAttribute('src');
-      img.replaceWith(div);
+    function falta() {
+      var d = document.createElement('div');
+      d.className = 'placeholder';
+      d.textContent = 'Falta ' + img.getAttribute('src');
+      img.replaceWith(d);
     }
-    if (img.complete && img.naturalWidth === 0) substitueix();
-    else img.addEventListener('error', substitueix);
+    if (img.complete && img.naturalWidth === 0) falta(); else img.addEventListener('error', falta);
   });
 </script>
 </body>
