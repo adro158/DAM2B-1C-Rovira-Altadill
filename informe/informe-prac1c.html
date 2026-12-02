@@ -8,11 +8,10 @@
   body { font-family: Calibri, Carlito, Arial, sans-serif; font-size: 11pt; line-height: 1.4; color: #000; background: #fff; margin: 0; }
   h1 { font-size: 20pt; margin: 0 0 4px; }
   h2 { font-size: 14pt; margin: 22px 0 8px; break-after: avoid; }
-  h3 { font-size: 11.5pt; margin: 14px 0 4px; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 16px 0 4px; break-after: avoid; }
   p { margin: 5px 0 8px; text-align: justify; }
   .capcalera { border-bottom: 1px solid #000; padding-bottom: 8px; margin-bottom: 14px; }
   .capcalera p { margin: 2px 0; text-align: left; }
-  code { font-family: Consolas, monospace; font-size: 9.5pt; }
   pre { font-family: Consolas, monospace; font-size: 8.8pt; line-height: 1.35; background: #f4f4f4;
         border: 1px solid #ccc; padding: 6px 8px; margin: 4px 0 10px; white-space: pre-wrap; break-inside: avoid; }
   table { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 6px 0 12px; }
@@ -20,12 +19,15 @@
   th { background: #e8e8e8; }
   tr { break-inside: avoid; }
   ul { margin: 4px 0 8px; padding-left: 22px; }
+  li { margin-bottom: 3px; }
   figure { margin: 8px 0; text-align: center; break-inside: avoid; }
   figcaption { font-size: 9.5pt; font-style: italic; }
-  .captures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .captures img { width: 100%; max-height: 110mm; object-fit: contain; border: 1px solid #999; }
-  .placeholder { height: 100mm; border: 1px dashed #999; display: flex; align-items: center; justify-content: center;
-                 font-size: 9pt; color: #777; padding: 4px; }
+  .prova { break-inside: avoid; margin-bottom: 10px; }
+  .prova p { margin: 2px 0 6px; }
+  .imatges { display: flex; justify-content: center; gap: 14px; }
+  .imatges img { height: 96mm; border: 1px solid #999; }
+  .placeholder { height: 96mm; width: 56mm; border: 1px dashed #999; display: flex; align-items: center;
+                 justify-content: center; font-size: 9pt; color: #777; padding: 4px; }
   .salt { break-before: page; }
 </style>
 </head>
@@ -47,16 +49,15 @@ enviar un correu, obrir el mapa, obrir la web, posar una alarma i triar una foto
 de carregar demana el permís de notificacions i envia una notificació amb el nombre de contactes.</p>
 
 <h2>2. Estructura de la solució</h2>
-<table>
-  <tr><th style="width:30%">Classe</th><th>Què fa</th></tr>
-  <tr><td>Contacte</td><td>data class amb les dades del contacte. Té les inicials, l'adreça completa, la url de l'avatar i la funció desDeJson().</td></tr>
-  <tr><td>ContactesRepository</td><td>object amb la llista de contactes, els favorits i les fotos. El fan servir les dues pantalles.</td></tr>
-  <tr><td>ContactesService</td><td>object que fa la petició HTTP, llegeix el JSON local, el parseja i baixa les imatges.</td></tr>
-  <tr><td>ContacteAdapter</td><td>Adapter del RecyclerView amb el seu ViewHolder.</td></tr>
-  <tr><td>ContacteDetallActivity</td><td>La fitxa del contacte amb els intents implícits.</td></tr>
-  <tr><td>Notificacions</td><td>Crea el canal i mostra la notificació.</td></tr>
-  <tr><td>MainActivity</td><td>La llista: càrrega, cerca, favorits i permís de notificacions (venia al projecte base amb els TODO).</td></tr>
-</table>
+<ul>
+  <li><b>Contacte:</b> data class amb les dades del contacte. Té les inicials, l'adreça completa, la url de l'avatar i la funció desDeJson().</li>
+  <li><b>ContactesRepository:</b> object amb la llista de contactes, els favorits i les fotos. El fan servir les dues pantalles.</li>
+  <li><b>ContactesService:</b> object que fa la petició HTTP, llegeix el JSON local, el parseja i baixa les imatges.</li>
+  <li><b>ContacteAdapter:</b> adapter del RecyclerView amb el seu ViewHolder.</li>
+  <li><b>ContacteDetallActivity:</b> la fitxa del contacte amb els intents implícits.</li>
+  <li><b>Notificacions:</b> crea el canal i mostra la notificació.</li>
+  <li><b>MainActivity:</b> la llista (càrrega, cerca, favorits i permís de notificacions). Venia al projecte base amb els TODO.</li>
+</ul>
 
 <figure>
 <svg viewBox="0 0 640 270" width="88%" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial, sans-serif" font-size="13">
@@ -89,9 +90,7 @@ de carregar demana el permís de notificacions i envia una notificació amb el n
     <line x1="545" y1="50" x2="380" y2="208"/>
     <line x1="405" y1="230" x2="458" y2="230"/>
   </g>
-  <g font-size="11">
-    <text x="250" y="24">Intent amb EXTRA_ID</text>
-  </g>
+  <text x="250" y="24" font-size="11">Intent amb EXTRA_ID</text>
 </svg>
 <figcaption>Figura 1. Relació entre les classes</figcaption>
 </figure>
@@ -196,48 +195,100 @@ override fun onRequestPermissionsResult(requestCode: Int, permissions: Array&lt;
 }</pre>
 
 <h2 class="salt">5. Proves</h2>
+<p>Les proves les he fet a l'emulador d'Android Studio (Medium Phone, API 37), amb el sistema en català.</p>
 <table>
-  <tr><th style="width:5%">#</th><th style="width:42%">Prova</th><th>Resultat</th></tr>
-  <tr><td>1</td><td>Obrir l'app amb connexió</td><td>Pendent</td></tr>
-  <tr><td>2</td><td>Prémer Actualitza</td><td>Pendent</td></tr>
-  <tr><td>3</td><td>Cercar "Barcelona" amb les dades locals</td><td>Pendent</td></tr>
-  <tr><td>4</td><td>Cercar una lletra que no hi és</td><td>Pendent</td></tr>
-  <tr><td>5</td><td>Marcar un favorit</td><td>Pendent</td></tr>
-  <tr><td>6</td><td>Prémer una fila</td><td>Pendent</td></tr>
-  <tr><td>7</td><td>Tornar enrere</td><td>Pendent</td></tr>
-  <tr><td>8</td><td>Trucar</td><td>Pendent</td></tr>
-  <tr><td>9</td><td>Escriu</td><td>Pendent</td></tr>
-  <tr><td>10</td><td>Mapa</td><td>Pendent</td></tr>
-  <tr><td>11</td><td>Web</td><td>Pendent</td></tr>
-  <tr><td>12</td><td>Alarma</td><td>Pendent</td></tr>
-  <tr><td>13</td><td>Galeria</td><td>Pendent</td></tr>
-  <tr><td>14</td><td>Sense xarxa i Actualitza</td><td>Pendent</td></tr>
-  <tr><td>15</td><td>Denegar el permís de notificacions</td><td>Pendent</td></tr>
-  <tr><td>-</td><td>Idiomes (castellà, anglès, català)</td><td>Pendent</td></tr>
-  <tr><td>-</td><td>Tema fosc</td><td>Pendent</td></tr>
-  <tr><td>-</td><td>Edge-to-edge en API 35</td><td>Pendent</td></tr>
+  <tr><th style="width:6%">#</th><th style="width:44%">Prova</th><th>Resultat</th></tr>
+  <tr><td>1</td><td>Obrir l'app amb connexió</td><td>OK</td></tr>
+  <tr><td>2</td><td>Prémer Actualitza</td><td>OK</td></tr>
+  <tr><td>3</td><td>Cercar "Barcelona" amb les dades locals</td><td>OK</td></tr>
+  <tr><td>4</td><td>Cercar una lletra que no hi és</td><td>OK</td></tr>
+  <tr><td>5</td><td>Marcar un favorit</td><td>OK</td></tr>
+  <tr><td>6</td><td>Prémer una fila</td><td>OK</td></tr>
+  <tr><td>7</td><td>Tornar enrere</td><td>OK</td></tr>
+  <tr><td>8</td><td>Trucar</td><td>OK</td></tr>
+  <tr><td>9</td><td>Escriu</td><td>OK (Gmail sense compte)</td></tr>
+  <tr><td>10</td><td>Mapa</td><td>OK</td></tr>
+  <tr><td>11</td><td>Web</td><td>OK (la web del contacte falla)</td></tr>
+  <tr><td>12</td><td>Alarma</td><td>OK</td></tr>
+  <tr><td>13</td><td>Galeria</td><td>OK</td></tr>
+  <tr><td>14</td><td>Sense xarxa i Actualitza</td><td>OK</td></tr>
+  <tr><td>15</td><td>Denegar el permís de notificacions</td><td>OK</td></tr>
+  <tr><td>16</td><td>Idiomes</td><td>OK</td></tr>
+  <tr><td>17</td><td>Tema fosc</td><td>OK</td></tr>
+  <tr><td>18</td><td>Edge-to-edge</td><td>OK</td></tr>
 </table>
 
-<div class="captures">
-  <figure><img src="captures/prova-01.png" alt=""><figcaption>Llista amb connexió</figcaption></figure>
-  <figure><img src="captures/prova-03.png" alt=""><figcaption>Cerca "Barcelona"</figcaption></figure>
-  <figure><img src="captures/prova-04.png" alt=""><figcaption>Cerca sense resultats</figcaption></figure>
-  <figure><img src="captures/prova-06.png" alt=""><figcaption>Fitxa</figcaption></figure>
-  <figure><img src="captures/prova-07.png" alt=""><figcaption>Favorit en tornar</figcaption></figure>
-  <figure><img src="captures/prova-08.png" alt=""><figcaption>Trucar</figcaption></figure>
-  <figure><img src="captures/prova-09.png" alt=""><figcaption>Escriu</figcaption></figure>
-  <figure><img src="captures/prova-10.png" alt=""><figcaption>Mapa</figcaption></figure>
-  <figure><img src="captures/prova-11.png" alt=""><figcaption>Web</figcaption></figure>
-  <figure><img src="captures/prova-12.png" alt=""><figcaption>Alarma</figcaption></figure>
-  <figure><img src="captures/prova-13.png" alt=""><figcaption>Foto de la galeria</figcaption></figure>
-  <figure><img src="captures/prova-14.png" alt=""><figcaption>Sense xarxa</figcaption></figure>
-  <figure><img src="captures/prova-15.png" alt=""><figcaption>Permís denegat</figcaption></figure>
-  <figure><img src="captures/prova-16.png" alt=""><figcaption>Castellà</figcaption></figure>
-  <figure><img src="captures/prova-17.png" alt=""><figcaption>Anglès</figcaption></figure>
-  <figure><img src="captures/prova-19.png" alt=""><figcaption>Tema fosc (llista)</figcaption></figure>
-  <figure><img src="captures/prova-20.png" alt=""><figcaption>Tema fosc (fitxa)</figcaption></figure>
-  <figure><img src="captures/prova-22.png" alt=""><figcaption>Final de la fitxa en API 35</figcaption></figure>
-</div>
+<div class="prova"><h3>1. Obrir l'app amb connexió</h3>
+<p>Surt el títol i la llista amb els 10 contactes de l'API (fent scroll l'últim és Clementina DuBuque).</p>
+<figure class="imatges"><img src="captures/prova-01.png" alt=""></figure></div>
+
+<div class="prova"><h3>2. Prémer Actualitza</h3>
+<p>Mentre carrega surt la barra de progrés sota el botó. Quan acaba arriba la notificació amb el nombre de contactes.</p>
+<figure class="imatges"><img src="captures/prova-02.png" alt=""><img src="captures/prova-02-notif.png" alt=""></figure></div>
+
+<div class="prova"><h3>3. Cercar "Barcelona" amb les dades locals</h3>
+<p>Amb la xarxa desconnectada i les dades locals carregades, només queden Marta Ferrer, Anna Sala i Clara Vidal.</p>
+<figure class="imatges"><img src="captures/prova-03.png" alt=""></figure></div>
+
+<div class="prova"><h3>4. Cercar una lletra que no hi és</h3>
+<p>He escrit "z", que no surt a cap nom, ciutat ni correu. Es mostra "Cap contacte coincideix amb la cerca". En esborrar-la tornen a sortir tots.</p>
+<figure class="imatges"><img src="captures/prova-04.png" alt=""></figure></div>
+
+<div class="prova"><h3>5. Marcar un favorit</h3>
+<p>He marcat Leanne Graham i la casella queda marcada.</p>
+<figure class="imatges"><img src="captures/prova-05.png" alt=""></figure></div>
+
+<div class="prova"><h3>6. Prémer una fila</h3>
+<p>S'obre la fitxa amb la foto de la xarxa, totes les dades i el favorit marcat.</p>
+<figure class="imatges"><img src="captures/prova-06.png" alt=""></figure></div>
+
+<div class="prova"><h3>7. Tornar enrere</h3>
+<p>La llista torna amb el favorit marcat. També he provat de marcar un favorit des de la fitxa i en tornar a la llista surt marcat.</p>
+<figure class="imatges"><img src="captures/prova-07.png" alt=""></figure></div>
+
+<div class="prova"><h3>8. Trucar</h3>
+<p>S'obre el marcador amb el número. El telèfon de l'API porta una extensió ("x56442") i el marcador converteix la x en un 9.</p>
+<figure class="imatges"><img src="captures/prova-08.png" alt=""></figure></div>
+
+<div class="prova"><h3>9. Escriu</h3>
+<p>S'obre Gmail. Com que l'emulador no té cap compte configurat, es queda a la pantalla de benvinguda i no arriba a la pantalla d'escriure.</p>
+<figure class="imatges"><img src="captures/prova-09.png" alt=""></figure></div>
+
+<div class="prova"><h3>10. Mapa</h3>
+<p>S'obre Google Maps amb el punt a la latitud i longitud del contacte i el seu nom com a etiqueta. Les coordenades de l'API són inventades i cauen al mar.</p>
+<figure class="imatges"><img src="captures/prova-10.png" alt=""></figure></div>
+
+<div class="prova"><h3>11. Web</h3>
+<p>S'obre Chrome a hildegard.org (l'app hi afegeix https://). La pàgina no carrega perquè el servidor d'aquesta web dona error de SSL, també des de l'ordinador, però el botó fa el que ha de fer.</p>
+<figure class="imatges"><img src="captures/prova-11.png" alt=""></figure></div>
+
+<div class="prova"><h3>12. Alarma</h3>
+<p>S'obre el rellotge amb una alarma nova a les 9:00 amb el text "Crida amb Leanne Graham".</p>
+<figure class="imatges"><img src="captures/prova-12.png" alt=""></figure></div>
+
+<div class="prova"><h3>13. Galeria</h3>
+<p>He triat una foto de Baixades i surt a la fitxa. Si surto i hi torno a entrar, la foto es manté.</p>
+<figure class="imatges"><img src="captures/prova-13.png" alt=""><img src="captures/prova-13-tornada.png" alt=""></figure></div>
+
+<div class="prova"><h3>14. Sense xarxa i Actualitza</h3>
+<p>He desactivat el wifi i les dades de l'emulador. En prémer Actualitza es carreguen les dades locals i surt l'avís taronja.</p>
+<figure class="imatges"><img src="captures/prova-14.png" alt=""></figure></div>
+
+<div class="prova"><h3>15. Denegar el permís de notificacions</h3>
+<p>En denegar-lo surt el Toast i l'app continua funcionant igual, sense notificació.</p>
+<figure class="imatges"><img src="captures/prova-15.png" alt=""></figure></div>
+
+<div class="prova"><h3>16. Idiomes</h3>
+<p>Amb el sistema en castellà i en anglès tots els textos surten traduïts. En tornar al català torna a sortir tot en català.</p>
+<figure class="imatges"><img src="captures/prova-16-es.png" alt=""><img src="captures/prova-16-en.png" alt=""></figure></div>
+
+<div class="prova"><h3>17. Tema fosc</h3>
+<p>Amb el tema fosc la llista, la fitxa i els botons es veuen bé i es llegeixen.</p>
+<figure class="imatges"><img src="captures/prova-17-llista.png" alt=""><img src="captures/prova-17-fitxa.png" alt=""></figure></div>
+
+<div class="prova"><h3>18. Edge-to-edge</h3>
+<p>El títol no queda sota la barra d'estat i el botó Galeria queda sencer per sobre de la barra de navegació. Amb el teclat obert la llista es fa petita i no queda tapada.</p>
+<figure class="imatges"><img src="captures/prova-18-fitxa.png" alt=""><img src="captures/prova-18-teclat.png" alt=""></figure></div>
 
 <h2>6. Problemes trobats</h2>
 <p><b>L'alarma feia petar l'app.</b> Tots els botons de la fitxa anaven bé menys el de l'alarma, que
@@ -252,7 +303,7 @@ però la llista no es tornava a pintar perquè MainActivity no es crea de nou, n
 onResume(). Ho vaig solucionar fent notifyDataSetChanged() a onResume().</p>
 
 <script>
-  document.querySelectorAll('.captures img').forEach(function (img) {
+  document.querySelectorAll('.imatges img').forEach(function (img) {
     function falta() {
       var d = document.createElement('div');
       d.className = 'placeholder';
